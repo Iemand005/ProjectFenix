@@ -2,7 +2,7 @@
 	path = FenixEngine
 	url = https://github.com/Iemand005/FenixEngine
 [submodule "FenixDemos"]
-	path = FenixEngine
+	path = FenixDemos
 	url = https://github.com/Iemand005/FenixDemos
 [submodule "Foxcraft"]
 	path = Foxcraft
