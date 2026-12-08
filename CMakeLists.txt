@@ -150,9 +150,8 @@ endif()
 
 add_subdirectory(Foxcraft)
 
-# The other projects are Windows/desktop-only (and pull in X11/PipeWire/Windows
-# platform code). On Android we only build Foxcraft (the SDL main library).
-if(NOT ANDROID)
+# Desktop and native-only projects must not be configured for web builds.
+if(NOT ANDROID AND NOT EMSCRIPTEN)
 add_subdirectory(Cake)
 add_subdirectory(Tunnel)
 add_subdirectory(ShaderSavers)
