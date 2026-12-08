@@ -201,6 +201,10 @@
 			"displayName": "GCC 16.1.1 x86_64-pc-linux-gnu",
 			"description": "Using compilers: C = /usr/bin/gcc, CXX = /usr/bin/g++",
 			"binaryDir": "${sourceDir}/out/build/${presetName}",
+			"environment": {
+				"DRI_PRIME": "0",
+				"MESA_VK_DEVICE_SELECT": "8086:a7a0"
+			},
 			"cacheVariables": {
 				"CMAKE_INSTALL_PREFIX": "${sourceDir}/out/install/${presetName}",
 				"CMAKE_C_COMPILER": "/usr/bin/gcc",
