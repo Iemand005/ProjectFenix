@@ -150,6 +150,10 @@ endif()
 
 add_subdirectory(Foxcraft)
 
+if(EMSCRIPTEN)
+	add_subdirectory(SuperShot)
+endif()
+
 # Desktop and native-only projects must not be configured for web builds.
 if(NOT ANDROID AND NOT EMSCRIPTEN)
 add_subdirectory(Cake)
