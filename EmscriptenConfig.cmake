@@ -44,7 +44,7 @@ function(setup_emscripten_target target_name)
         -sMIN_WEBGL_VERSION=2
         -sFORCE_FILESYSTEM=1
         -sEXPORTED_RUNTIME_METHODS=FS,ccall,cwrap,HEAPF32,HEAPU8
-        -sEXPORTED_FUNCTIONS=_main,_emscripten_file_dialog_callback,_malloc,_free,_FE_AuraSetColor
+        -sEXPORTED_FUNCTIONS=_main,_emscripten_file_dialog_callback,_malloc,_free,_FE_AuraSetColor,_FE_WebXR_RequestSession,_FE_WebXR_IsSupported,_FE_WebXR_OnSupportResult,_FE_WebXR_OnSessionStart,_FE_WebXR_OnFrame,_FE_WebXR_OnSessionEnd,_FE_WebXR_PauseLoop,_FE_WebXR_ResumeLoop,_FE_ToggleImGui,_FE_IsImGuiVisible
     )
 
     if(FE_INCLUDE_WEBXR AND EXISTS "${FE_WEBXR_JS_LIBRARY}")
