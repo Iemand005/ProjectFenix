@@ -23,12 +23,14 @@ function(setup_emscripten_target target_name)
         $<$<CONFIG:Debug>:-g -gsource-map>
     )
 
-    # Release: maximum size optimization, no debug info
+    # Release: no optimization, no debug info
+    # Using -O0 to prevent the optimizer from stripping typeinfo symbols
+    # (e.g. "undefined symbol: typeinfo for fe::xr::IXRDevice")
     target_compile_options(${target_name} PRIVATE
-        $<$<CONFIG:Release>:-Oz -flto>
+        $<$<CONFIG:Release>:-O0>
     )
     target_link_options(${target_name} PRIVATE
-        $<$<CONFIG:Release>:-Oz -flto --closure 1 -sASSERTIONS=0>
+        $<$<CONFIG:Release>:-O0>
     )
 
     set(_fe_exported_functions "_main,_emscripten_file_dialog_callback,_malloc,_free,_FE_AuraSetColor,_FE_ToggleImGui,_FE_IsImGuiVisible")
