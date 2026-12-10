@@ -45,6 +45,10 @@ function(setup_emscripten_target target_name)
         -sGL_ENABLE_GET_PROC_ADDRESS=1
         -sALLOW_MEMORY_GROWTH=1
         -sINITIAL_MEMORY=128MB
+        # -O0 C++ frames are large; the 64KB default stack silently overflows
+        # and wraps, surfacing as "memory access out of bounds" in unrelated
+        # code (e.g. SDL pointer event handlers).
+        -sSTACK_SIZE=8388608
         -sNO_EXIT_RUNTIME=1
         -sEXIT_RUNTIME=0
         -sMAX_WEBGL_VERSION=2
