@@ -152,6 +152,7 @@ add_subdirectory(Foxcraft)
 
 if(EMSCRIPTEN)
 	add_subdirectory(SuperShot)
+	add_subdirectory(ShaderSavers)
 endif()
 
 # Desktop and native-only projects must not be configured for web builds.
