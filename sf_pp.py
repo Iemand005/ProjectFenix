@@ -1,12 +1,11 @@
-import json, subprocess, os
+import json
 d = json.load(open('build/desktop-meta/compile_commands.json'))
 for e in d:
     if e['file'].replace('\\', '/').endswith('SuperFlight/main.cpp'):
         cmd = e['command']
-        cmd = cmd.replace(' /c ', ' /P ').replace('-c ', '/P ')
-        # add preprocess to file
-        cmd = cmd.replace('main.cpp', 'main.cpp')
-        cmd = 'cl.exe ' + cmd.split('cl.exe', 1)[1]
-        cmd = cmd.replace('/showIncludes', '/FiSuperFlight_pre.i')
-        print(cmd[:400])
+        cmd = cmd.replace(' /c ', ' /P ').replace(' /showIncludes ', ' ')
+        cmd = cmd.replace('/FoSuperFlight\\CMakeFiles\\SuperFlight.dir\\main.cpp.obj', '/FiC:\\Users\\Lasse\\Documents\\Projects\\ProjectFenix\\SuperFlight_pre.i')
+        cmd = cmd.replace('/FdSuperFlight\\CMakeFiles\\SuperFlight.dir\\', '')
+        open('pp.bat', 'w').write('@echo off\r\ncall "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\Common7\\Tools\\VsDevCmd.bat" -arch=x64 -host_arch=x64 >nul\r\ncd /d ' + e['directory'] + '\r\n' + cmd + '\r\n')
+        print("written")
         break
