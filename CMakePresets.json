@@ -74,8 +74,6 @@
 				"SUPERFLIGHT_USE_VULKAN": "ON",
 				"CMAKE_C_COMPILER": "cl.exe",
 				"CMAKE_CXX_COMPILER": "cl.exe",
-				"CMAKE_LINKER": "link.exe",
-				"CMAKE_AR": "lib.exe",
 				"CMAKE_IGNORE_PREFIX_PATH": "C:/ProgramData/mingw64/mingw64",
 				"Vulkan_INCLUDE_DIR": "C:/VulkanSDK/1.4.363.0/Include",
 				"Vulkan_LIBRARY": "C:/VulkanSDK/1.4.363.0/Lib/vulkan-1.lib",
