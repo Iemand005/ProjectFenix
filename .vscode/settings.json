@@ -41,7 +41,7 @@
 		"FenixEngine/external/SDL",
 		"FenixEngine/external/glm",
 		"FenixEngine/external/kissfft",
-		"FenixEngine/external/openvr",
+		"FenixEngine/external/miniaudio",
 		"FenixEngine/external/cgltf"
 	],
 	"git.autoRepositoryDetection": "openEditors",
